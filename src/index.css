@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background-color: var(--bg-primary, #0F0F23);
+  color: var(--text-primary, #FFFFFF);
+}
+
+/* Theme-specific body styles */
+.dark body {
+  background-color: #0F0F23;
+  color: #FFFFFF;
+}
+
+.light body {
+  background-color: #F8F9FA;
+  color: #1A1A2E;
+}
+
+/* Ensure root element has proper background */
+html {
+  background-color: var(--bg-primary, #0F0F23);
+  transition: background-color 0.3s ease;
+}
+
+.dark html {
+  background-color: #0F0F23;
+}
+
+.light html {
+  background-color: #F8F9FA;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1A1A2E;
+}
+
+.light ::-webkit-scrollbar-track {
+  background: #E5E7EB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FF6B35;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E55A2B;
+}
+
+/* Custom components */
+@layer components {
+  .btn-primary {
+    @apply bg-orange-gradient text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 hover:shadow-orange-glow transform hover:scale-105;
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-primary-orange text-primary-orange font-semibold py-3 px-6 rounded-lg transition-all duration-300 hover:bg-primary-orange hover:text-white;
+  }
+  
+  .card {
+    @apply rounded-xl p-6 transition-all duration-300 hover:border-primary-orange hover:shadow-orange-glow;
+    @apply bg-background-light-secondary border-gray-200;
+    @apply dark:bg-background-secondary dark:border-gray-700;
+  }
+  
+  .input-field {
+    @apply w-full rounded-lg px-4 py-3 transition-all duration-300 focus:border-primary-orange focus:outline-none focus:ring-2 focus:ring-primary-orange/20;
+    @apply bg-white border-gray-300 text-text-light-primary placeholder-text-light-secondary;
+    @apply dark:bg-background-secondary dark:border-gray-700 dark:text-white dark:placeholder-text-secondary;
+  }
+  
+  .theme-bg-primary {
+    @apply bg-background-light-primary dark:bg-background-primary;
+  }
+  
+  .theme-bg-secondary {
+    @apply bg-background-light-secondary dark:bg-background-secondary;
+  }
+  
+  .theme-text-primary {
+    @apply text-text-light-primary dark:text-text-primary;
+  }
+  
+  .theme-text-secondary {
+    @apply text-text-light-secondary dark:text-text-secondary;
+  }
+  
+  .theme-border {
+    @apply border-gray-200 dark:border-gray-700;
+  }
+  
+  .theme-hover {
+    @apply hover:bg-gray-50 dark:hover:bg-background-secondary;
+  }
+  
+  .theme-input {
+    @apply bg-white border-gray-300 text-text-light-primary placeholder-text-light-secondary;
+    @apply dark:bg-background-secondary dark:border-gray-700 dark:text-white dark:placeholder-text-secondary;
+  }
+}
