@@ -87,6 +87,42 @@ html {
     @apply dark:bg-background-secondary dark:border-gray-700 dark:text-white dark:placeholder-text-secondary;
   }
   
+  .select-field {
+    @apply w-full rounded-lg px-4 py-3 transition-all duration-300 focus:border-primary-orange focus:outline-none focus:ring-2 focus:ring-primary-orange/20 cursor-pointer;
+    @apply bg-white border-gray-300 text-text-light-primary;
+    @apply dark:bg-background-secondary dark:border-gray-700 dark:text-white;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+  
+  .dark .select-field {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%9ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  }
+  
+  .toggle-switch {
+    @apply w-11 h-6 bg-gray-600 rounded-full relative transition-all duration-300;
+    @apply peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary-orange/20;
+  }
+  
+  .toggle-switch::after {
+    content: '';
+    @apply absolute top-[2px] left-[2px] bg-white rounded-full h-5 w-5 transition-all duration-300;
+  }
+  
+  .peer:checked + .toggle-switch {
+    background: linear-gradient(135deg, #FF6B35 0%, #E55A2B 100%);
+  }
+  
+  .peer:checked + .toggle-switch::after {
+    @apply translate-x-full;
+  }
+  
   .theme-bg-primary {
     @apply bg-background-light-primary dark:bg-background-primary;
   }

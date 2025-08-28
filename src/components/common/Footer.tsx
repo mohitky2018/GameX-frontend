@@ -69,24 +69,24 @@ export const Footer: React.FC = () => {
             <h3 className="text-white font-semibold mb-4">Support</h3>
             <ul className="space-y-2">
               <li>
-                <button className="text-text-secondary hover:text-primary-orange transition-colors">
+                <Link to="/help" className="text-text-secondary hover:text-primary-orange transition-colors">
                   Help Center
-                </button>
+                </Link>
               </li>
               <li>
-                <button className="text-text-secondary hover:text-primary-orange transition-colors">
+                <Link to="/contact" className="text-text-secondary hover:text-primary-orange transition-colors">
                   Contact Us
-                </button>
+                </Link>
               </li>
               <li>
-                <button className="text-text-secondary hover:text-primary-orange transition-colors">
+                <Link to="/community-guidelines" className="text-text-secondary hover:text-primary-orange transition-colors">
                   Community Guidelines
-                </button>
+                </Link>
               </li>
               <li>
-                <button className="text-text-secondary hover:text-primary-orange transition-colors">
+                <Link to="/privacy" className="text-text-secondary hover:text-primary-orange transition-colors">
                   Privacy Policy
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
@@ -97,15 +97,15 @@ export const Footer: React.FC = () => {
             © 2024 EsportsHub. All rights reserved.
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
-            <button className="text-text-secondary hover:text-primary-orange text-sm transition-colors">
+            <Link to="/terms" className="text-text-secondary hover:text-primary-orange text-sm transition-colors">
               Terms of Service
-            </button>
-            <button className="text-text-secondary hover:text-primary-orange text-sm transition-colors">
+            </Link>
+            <Link to="/privacy" className="text-text-secondary hover:text-primary-orange text-sm transition-colors">
               Privacy Policy
-            </button>
-            <button className="text-text-secondary hover:text-primary-orange text-sm transition-colors">
+            </Link>
+            <Link to="/cookies" className="text-text-secondary hover:text-primary-orange text-sm transition-colors">
               Cookie Policy
-            </button>
+            </Link>
           </div>
         </div>
       </div>
