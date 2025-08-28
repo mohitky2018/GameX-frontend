@@ -14,12 +14,12 @@ export const FeaturedEvents: React.FC = () => {
 
   if (isLoading) {
     return (
-      <section className="mb-12">
-        <h2 className="text-3xl font-bold theme-text-primary mb-8">Featured Events</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <section className="mb-8 sm:mb-12">
+        <h2 className="text-2xl sm:text-3xl font-bold theme-text-primary mb-6 sm:mb-8">Featured Events</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
           {[...Array(6)].map((_, i) => (
             <div key={i} className="card animate-pulse">
-              <div className="h-48 bg-gray-700 rounded-lg mb-4" />
+              <div className="h-40 sm:h-48 bg-gray-700 rounded-lg mb-4" />
               <div className="h-4 bg-gray-700 rounded mb-2" />
               <div className="h-4 bg-gray-700 rounded w-2/3" />
             </div>
@@ -30,18 +30,18 @@ export const FeaturedEvents: React.FC = () => {
   }
 
   return (
-    <section className="mb-12">
-      <div className="flex items-center justify-between mb-8">
-        <h2 className="text-3xl font-bold theme-text-primary">Featured Events</h2>
+    <section className="mb-8 sm:mb-12">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 sm:mb-8 gap-4">
+        <h2 className="text-2xl sm:text-3xl font-bold theme-text-primary">Featured Events</h2>
         <Link
           to="/events"
-          className="text-primary-orange hover:text-primary-orange-light transition-colors font-medium"
+          className="text-primary-orange hover:text-primary-orange-light transition-colors font-medium text-sm sm:text-base self-start sm:self-auto"
         >
           View All Events →
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
         {events.slice(0, 6).map((event, index) => (
           <motion.div
             key={event.id}

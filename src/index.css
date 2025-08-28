@@ -123,6 +123,13 @@ html {
     @apply translate-x-full;
   }
   
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
   .theme-bg-primary {
     @apply bg-background-light-primary dark:bg-background-primary;
   }
