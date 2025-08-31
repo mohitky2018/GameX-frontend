@@ -3,9 +3,10 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
-import { SearchBar } from './SearchBar';
+import { SearchBar } from '../common/SearchBar';
 import { LoginModal } from '../auth/LoginModal';
-import { RegisterModal } from '../auth/RegisterModal';
+import RegisterModal from '../auth/RegisterModal';
+
 
 export const Navbar: React.FC = () => {
   const { user, isAuthenticated, logout } = useAuth();

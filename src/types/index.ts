@@ -132,6 +132,7 @@ export interface RegisterData {
   email: string;
   password: string;
   confirmPassword: string;
+  phoneNumber: string;
   terms: boolean;
 }
 
@@ -141,3 +142,15 @@ export interface ApiResponse<T> {
   success: boolean;
   errors?: string[];
 }
+export interface RegisterModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSwitchToLogin: () => void;
+}
+export interface LoginModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  onSwitchToRegister: () => void;
+}
+
+
