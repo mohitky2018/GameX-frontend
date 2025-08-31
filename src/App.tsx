@@ -13,6 +13,13 @@ import { LeaderboardsPage } from './pages/LeaderboardsPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { TeamsPage } from './pages/TeamsPage';
 import { SearchPage } from './pages/SearchPage';
+import { GameViewPage } from './pages/GameViewPage';
+import { HelpCenterPage } from './pages/HelpCenterPage';
+import { ContactUsPage } from './pages/ContactUsPage';
+import { CommunityGuidelinesPage } from './pages/CommunityGuidelinesPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { TermsOfServicePage } from './pages/TermsOfServicePage';
+import { CookiePolicyPage } from './pages/CookiePolicyPage';
 import './index.css';
 
 const queryClient = new QueryClient({
@@ -38,10 +45,17 @@ function App() {
                   <Route path="/events" element={<EventsPage />} />
                   <Route path="/events/:id" element={<EventDetailsPage />} />
                   <Route path="/games" element={<GamesPage />} />
+                  <Route path="/games/:id" element={<GameViewPage />} />
                   <Route path="/leaderboards" element={<LeaderboardsPage />} />
                   <Route path="/profile" element={<ProfilePage />} />
                   <Route path="/teams" element={<TeamsPage />} />
                   <Route path="/search" element={<SearchPage />} />
+                  <Route path="/help" element={<HelpCenterPage />} />
+                  <Route path="/contact" element={<ContactUsPage />} />
+                  <Route path="/community-guidelines" element={<CommunityGuidelinesPage />} />
+                  <Route path="/privacy" element={<PrivacyPolicyPage />} />
+                  <Route path="/terms" element={<TermsOfServicePage />} />
+                  <Route path="/cookies" element={<CookiePolicyPage />} />
                 </Routes>
               </main>
               <Footer />

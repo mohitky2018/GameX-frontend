@@ -93,10 +93,10 @@ export interface TournamentBracket {
 export interface BracketRound {
   id: string;
   roundNumber: number;
-  matches: Match[];
+  matches: BracketMatch[];
 }
 
-export interface Match {
+export interface BracketMatch {
   id: string;
   participant1: User | Team;
   participant2: User | Team;
@@ -142,6 +142,7 @@ export interface ApiResponse<T> {
   success: boolean;
   errors?: string[];
 }
+
 export interface RegisterModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -153,4 +154,124 @@ export interface LoginModalProps {
   onSwitchToRegister: () => void;
 }
 
+
+
+export interface GameNews {
+  id: string;
+  title: string;
+  content: string;
+  summary: string;
+  thumbnail: string;
+  author: string;
+  publishedAt: Date;
+  gameId: string;
+  category: 'update' | 'tournament' | 'patch' | 'announcement' | 'community';
+  tags: string[];
+  readTime: number;
+}
+
+export interface GameUpdate {
+  id: string;
+  version: string;
+  title: string;
+  description: string;
+  releaseDate: Date;
+  gameId: string;
+  type: 'major' | 'minor' | 'hotfix' | 'balance';
+  changes: GameUpdateChange[];
+}
+
+export interface GameUpdateChange {
+  category: 'gameplay' | 'balance' | 'bugfix' | 'feature' | 'ui';
+  description: string;
+  impact: 'high' | 'medium' | 'low';
+}
+
+export interface LeaderboardEntry {
+  rank: number;
+  user?: User;
+  team?: Team;
+  stats: {
+    rankPoints: number;
+    wins: number;
+    winRate: number;
+    totalPrizeWon?: number;
+    tournamentWins?: number;
+  };
+  change: string; // Position change from last period (+2, -1, 0, NEW)
+}
+
+export interface LeaderboardFilters {
+  game?: string;
+  type: 'users' | 'teams';
+  period: 'weekly' | 'monthly' | 'all-time';
+  limit?: number;
+}
+
+export interface EventLeaderboard {
+  event: Event;
+  leaderboard: LeaderboardEntry[];
+  lastUpdated: Date;
+}
+
+export interface Match {
+  id: string;
+  event: {
+    id: string;
+    title: string;
+    game: string;
+  };
+  opponent: {
+    id: string;
+    username: string;
+    avatar: string;
+    level: number;
+  };
+  result: 'win' | 'loss' | 'draw';
+  score: string;
+  userScore: number;
+  opponentScore: number;
+  duration: number;
+  playedAt: Date;
+  gameMode: string;
+  map?: string;
+}
+
+export interface UserPreferences {
+  theme: 'light' | 'dark';
+  language: string;
+  timezone: string;
+  notifications: {
+    email: boolean;
+    push: boolean;
+    tournaments: boolean;
+    teamInvites: boolean;
+    achievements: boolean;
+    marketing: boolean;
+  };
+  privacy: {
+    profileVisibility: 'public' | 'friends' | 'private';
+    showStats: boolean;
+    showAchievements: boolean;
+    showMatchHistory: boolean;
+    showFriends: boolean;
+  };
+  gameSettings: {
+    preferredGames: string[];
+    skillLevel: 'beginner' | 'intermediate' | 'advanced' | 'professional';
+    availableHours: string;
+    lookingForTeam: boolean;
+    competitiveMode: boolean;
+  };
+}
+
+export interface ProfileActivity {
+  id: string;
+  type: 'match' | 'achievement' | 'tournament' | 'team' | 'rank';
+  title: string;
+  description: string;
+  icon: string;
+  timestamp: Date;
+  data: any;
+}
 
