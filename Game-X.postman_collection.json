@@ -1,0 +1,2317 @@
+{
+	"info": {
+		"_postman_id": "fff7337d-5cc1-4d2b-99e3-7cd9be685ec0",
+		"name": "Game-X",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "32292151",
+		"_collection_link": "https://gamexteam.postman.co/workspace/GameX_Team-Workspace~638af301-e868-412a-8573-3d790ba38db5/collection/32292151-fff7337d-5cc1-4d2b-99e3-7cd9be685ec0?action=share&source=collection_link&creator=32292151"
+	},
+	"item": [
+		{
+			"name": "Account",
+			"item": [
+				{
+					"name": "Signup",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"string\",\n  \"email\": \"user@example.com\",\n  \"password\": \"string\",\n  \"role\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Account/Signup",
+							"protocol": "https",
+							"host": [
+								"localhost"
+							],
+							"port": "7217",
+							"path": [
+								"api",
+								"Account",
+								"Signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"loginIdentifier\": \"string\",\n  \"password\": \"string\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Account/Login",
+							"protocol": "https",
+							"host": [
+								"localhost"
+							],
+							"port": "7217",
+							"path": [
+								"api",
+								"Account",
+								"Login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ForgotPassword",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"string\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Account/ForgotPassword",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Account",
+								"ForgotPassword"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ResetPassword",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"user@example.com\",\n  \"token\": \"string\",\n  \"password\": \"string\",\n  \"confirmPassword\": \"string\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Account/ResetPassword",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Account",
+								"ResetPassword"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "VerifyCode",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"string\",\r\n  \"code\": \"string\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Account/VerifyCode",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Account",
+								"VerifyCode"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetProfile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjExMDI3MDAxLTg0MzQtNGVlOC05NDNmLTc1Y2JmMDAyYWEzNiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWUiOiJoYXJpc2hzaW4iLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJoYXJpc2hzaW45MDBAZ21haWwuY29tIiwiTGV2ZWwiOiIwIiwiWFAiOiIwIiwiUmFuayI6IiIsImp0aSI6ImRjNWQ1NjY0LTA3NmYtNDFiNy05MzlmLWJmNjM0NWQyNTc5MCIsImlhdCI6MTc1Njc0MDM3NCwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJleHAiOjE3NTY4MjY3NzQsImlzcyI6IkdhbWVYLUJhY2tlbmQiLCJhdWQiOiJHYW1lWC1Gcm9udGVuZCJ9.RfIhAQS3HGaQ1VblMvkkc0fPHls8xkVzESuJ-aIN-vk"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Account/GetProfile",
+							"protocol": "https",
+							"host": [
+								"localhost"
+							],
+							"port": "7217",
+							"path": [
+								"api",
+								"Account",
+								"GetProfile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "RefreshToken",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Games",
+			"item": [
+				{
+					"name": "GetGames",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Games/GetGames?genre=string&platform=string&trending=true&active=true",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Games",
+								"GetGames"
+							],
+							"query": [
+								{
+									"key": "genre",
+									"value": "string"
+								},
+								{
+									"key": "platform",
+									"value": "string"
+								},
+								{
+									"key": "trending",
+									"value": "true"
+								},
+								{
+									"key": "active",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetGame/{id}",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Games/GetGame/21",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Games",
+								"GetGame",
+								"21"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetTrendingGames/trending",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Games/GetTrendingGames/trending?limit=10&platform=string",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Games",
+								"GetTrendingGames",
+								"trending"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "platform",
+									"value": "string"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetGamesByPlatform/platform/{platform}",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Games/GetGamesByPlatform/platform/string",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Games",
+								"GetGamesByPlatform",
+								"platform",
+								"string"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetGameStats/{21}/stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Games/GetGameStats/21/stats",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Games",
+								"GetGameStats",
+								"21",
+								"stats"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetGameNews",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Games/GetGameNews/21/news?category=string&page=1&limit=10",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Games",
+								"GetGameNews",
+								"21",
+								"news"
+							],
+							"query": [
+								{
+									"key": "category",
+									"value": "string"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetGameUpdates",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Games/GetGameUpdates/21/updates?type=string&limit=10",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Games",
+								"GetGameUpdates",
+								"21",
+								"updates"
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "string"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Notifications",
+			"item": [
+				{
+					"name": "GetNotifications",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Notifications/GetNotifications?page=1&limit=20&type=string&read=false",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Notifications",
+								"GetNotifications"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								},
+								{
+									"key": "type",
+									"value": "string"
+								},
+								{
+									"key": "read",
+									"value": "false"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "MarkAsRead",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Notifications/MarkAsRead/21/mark-read",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Notifications",
+								"MarkAsRead",
+								"21",
+								"mark-read"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "MarkAllAsRead",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Notifications/MarkAllAsRead/mark-all-read",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Notifications",
+								"MarkAllAsRead",
+								"mark-all-read"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteNotification",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Notifications/DeleteNotification/21",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Notifications",
+								"DeleteNotification",
+								"21"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CreateNotification",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"string\",\n  \"type\": \"string\",\n  \"title\": \"string\",\n  \"message\": \"string\",\n  \"icon\": \"string\",\n  \"data\": \"string\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Notifications/CreateNotification",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Notifications",
+								"CreateNotification"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateNotificationPreferences",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "string",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Notifications/UpdateNotificationPreferences/preferences",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Notifications",
+								"UpdateNotificationPreferences",
+								"preferences"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetUnreadCount",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Notifications/GetUnreadCount/unread-count",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Notifications",
+								"GetUnreadCount",
+								"unread-count"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Events",
+			"item": [
+				{
+					"name": "GetEvents",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Events/GetEvents?page=1&limit=10&game=string&status=string&search=string",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Events",
+								"GetEvents"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "game",
+									"value": "string"
+								},
+								{
+									"key": "status",
+									"value": "string"
+								},
+								{
+									"key": "search",
+									"value": "string"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetEvent",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Events/GetEvent/12",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Events",
+								"GetEvent",
+								"12"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetFeaturedEvents",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Events/GetFeaturedEvents/featured",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Events",
+								"GetFeaturedEvents",
+								"featured"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetUpcomingEvents",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Events/GetUpcomingEvents/upcoming?limit=5",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Events",
+								"GetUpcomingEvents",
+								"upcoming"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "5"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetLiveEvents",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Events/GetLiveEvents/live",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Events",
+								"GetLiveEvents",
+								"live"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "RegisterForEvent",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Events/RegisterForEvent/12/register",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Events",
+								"RegisterForEvent",
+								"12",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UnregisterFromEvent",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Events/UnregisterFromEvent/21/register",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Events",
+								"UnregisterFromEvent",
+								"21",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetUserEvents",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Events/GetUserEvents/user/12?status=string&type=string",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Events",
+								"GetUserEvents",
+								"user",
+								"12"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "string"
+								},
+								{
+									"key": "type",
+									"value": "string"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CreateEvent",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 0,\n  \"title\": \"string\",\n  \"description\": \"string\",\n  \"game\": \"string\",\n  \"gameId\": 0,\n  \"startDate\": \"2025-09-01T07:44:07.124Z\",\n  \"endDate\": \"2025-09-01T07:44:07.124Z\",\n  \"prizePool\": 0,\n  \"maxParticipants\": 0,\n  \"currentParticipants\": 0,\n  \"rules\": \"string\",\n  \"status\": \"string\",\n  \"organizer\": \"string\",\n  \"thumbnail\": \"string\",\n  \"registrationDeadline\": \"2025-09-01T07:44:07.124Z\",\n  \"isFeatured\": true,\n  \"participants\": [\n    {\n      \"id\": \"string\",\n      \"username\": \"string\",\n      \"email\": \"string\",\n      \"avatar\": \"string\",\n      \"bio\": \"string\",\n      \"location\": \"string\",\n      \"website\": \"string\",\n      \"level\": 0,\n      \"xp\": 0\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Events/CreateEvent",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Events",
+								"CreateEvent"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateEvent",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 0,\n  \"title\": \"string\",\n  \"description\": \"string\",\n  \"game\": \"string\",\n  \"gameId\": 0,\n  \"startDate\": \"2025-09-01T07:45:02.730Z\",\n  \"endDate\": \"2025-09-01T07:45:02.730Z\",\n  \"prizePool\": 0,\n  \"maxParticipants\": 0,\n  \"currentParticipants\": 0,\n  \"rules\": \"string\",\n  \"status\": \"string\",\n  \"organizer\": \"string\",\n  \"thumbnail\": \"string\",\n  \"registrationDeadline\": \"2025-09-01T07:45:02.730Z\",\n  \"isFeatured\": true,\n  \"participants\": [\n    {\n      \"id\": \"string\",\n      \"username\": \"string\",\n      \"email\": \"string\",\n      \"avatar\": \"string\",\n      \"bio\": \"string\",\n      \"location\": \"string\",\n      \"website\": \"string\",\n      \"level\": 0,\n      \"xp\": 0\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Events/UpdateEvent/12",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Events",
+								"UpdateEvent",
+								"12"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteEvent",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Events/DeleteEvent/12",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Events",
+								"DeleteEvent",
+								"12"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "IsUserRegistered",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Events/IsUserRegistered/12/registration-status",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Events",
+								"IsUserRegistered",
+								"12",
+								"registration-status"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Search",
+			"item": [
+				{
+					"name": "GlobalSearch",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Search/GlobalSearch?query=string&type=string&game=string&limit=20",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Search",
+								"GlobalSearch"
+							],
+							"query": [
+								{
+									"key": "query",
+									"value": "string"
+								},
+								{
+									"key": "type",
+									"value": "string"
+								},
+								{
+									"key": "game",
+									"value": "string"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetSearchSuggestions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Search/GetSearchSuggestions/suggestions?query=string",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Search",
+								"GetSearchSuggestions",
+								"suggestions"
+							],
+							"query": [
+								{
+									"key": "query",
+									"value": "string"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Teams",
+			"item": [
+				{
+					"name": "GetTeams",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Teams/GetTeams?page=1&limit=20&search=string&sortBy=string&sortOrder=string",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Teams",
+								"GetTeams"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								},
+								{
+									"key": "search",
+									"value": "string"
+								},
+								{
+									"key": "sortBy",
+									"value": "string"
+								},
+								{
+									"key": "sortOrder",
+									"value": "string"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetTeam",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Teams/GetTeam/12",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Teams",
+								"GetTeam",
+								"12"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CreateTeam",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"logo\": \"string\",\n  \"maxMembers\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Teams/CreateTeam",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Teams",
+								"CreateTeam"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateTeam",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Teams/UpdateTeam/12",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Teams",
+								"UpdateTeam",
+								"12"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "JoinTeam",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Teams/JoinTeam/12/join",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Teams",
+								"JoinTeam",
+								"12",
+								"join"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "LeaveTeam",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Teams/LeaveTeam/12/leave",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Teams",
+								"LeaveTeam",
+								"12",
+								"leave"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "InvitePlayer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"playerId\": \"string\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Teams/InvitePlayer/12/invite",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Teams",
+								"InvitePlayer",
+								"12",
+								"invite"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetAvailablePlayers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Teams/GetAvailablePlayers/available-players",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Teams",
+								"GetAvailablePlayers",
+								"available-players"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteTeam",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Teams/DeleteTeam/1",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Teams",
+								"DeleteTeam",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "RemoveMember",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Teams/RemoveMember/12/members/1",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Teams",
+								"RemoveMember",
+								"12",
+								"members",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "TransferLeadership",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"newCaptainId\": \"string\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Teams/TransferLeadership/1/transfer-leadership",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Teams",
+								"TransferLeadership",
+								"1",
+								"transfer-leadership"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetTeamInvitations",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Teams/GetTeamInvitations/invitations",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Teams",
+								"GetTeamInvitations",
+								"invitations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "AcceptTeamInvitation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Teams/AcceptTeamInvitation/invitations/12/accept",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Teams",
+								"AcceptTeamInvitation",
+								"invitations",
+								"12",
+								"accept"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeclineTeamInvitation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Teams/DeclineTeamInvitation/invitations/12/decline",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Teams",
+								"DeclineTeamInvitation",
+								"invitations",
+								"12",
+								"decline"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "GetUserProfile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Users/GetUserProfile/12",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Users",
+								"GetUserProfile",
+								"12"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateUserProfile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"string\",\n  \"username\": \"string\",\n  \"email\": \"string\",\n  \"avatar\": \"string\",\n  \"bio\": \"string\",\n  \"location\": \"string\",\n  \"website\": \"string\",\n  \"level\": 0,\n  \"xp\": 0\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Users/UpdateUserProfile/12",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Users",
+								"UpdateUserProfile",
+								"12"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetUserMatchHistory",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Users/GetUserMatchHistory/1/matches?page=1&limit=20&game=string&status=string&result=string",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Users",
+								"GetUserMatchHistory",
+								"1",
+								"matches"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								},
+								{
+									"key": "game",
+									"value": "string"
+								},
+								{
+									"key": "status",
+									"value": "string"
+								},
+								{
+									"key": "result",
+									"value": "string"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetUserAchievements",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Users/GetUserAchievements/1/achievements?rarity=string&unlocked=true&game=string",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Users",
+								"GetUserAchievements",
+								"1",
+								"achievements"
+							],
+							"query": [
+								{
+									"key": "rarity",
+									"value": "string"
+								},
+								{
+									"key": "unlocked",
+									"value": "true"
+								},
+								{
+									"key": "game",
+									"value": "string"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetUserStats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Users/GetUserStats/12/stats?period=string&game=string",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Users",
+								"GetUserStats",
+								"12",
+								"stats"
+							],
+							"query": [
+								{
+									"key": "period",
+									"value": "string"
+								},
+								{
+									"key": "game",
+									"value": "string"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetUserTeam",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Users/GetUserTeam/12/team",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Users",
+								"GetUserTeam",
+								"12",
+								"team"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GetUserFriends",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Users/GetUserFriends/12/friends?status=string&online=false&search=string",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Users",
+								"GetUserFriends",
+								"12",
+								"friends"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "string"
+								},
+								{
+									"key": "online",
+									"value": "false"
+								},
+								{
+									"key": "search",
+									"value": "string"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "SendFriendRequest",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"targetUserId\": \"string\",\r\n  \"message\": \"string\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Users/SendFriendRequest/1/friends/request",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Users",
+								"SendFriendRequest",
+								"1",
+								"friends",
+								"request"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UploadAvatar",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "avatar",
+									"value": "",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Users/UploadAvatar/upload-avatar",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Users",
+								"UploadAvatar",
+								"upload-avatar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UpdateUserPreferences",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "string",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Users/UpdateUserPreferences/12/preferences",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Users",
+								"UpdateUserPreferences",
+								"12",
+								"preferences"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "AcceptFriendRequest",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Users/AcceptFriendRequest/friends/requests/12/accept",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Users",
+								"AcceptFriendRequest",
+								"friends",
+								"requests",
+								"12",
+								"accept"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeclineFriendRequest",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Users/DeclineFriendRequest/friends/requests/12/decline",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Users",
+								"DeclineFriendRequest",
+								"friends",
+								"requests",
+								"12",
+								"decline"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "RemoveFriend",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							}
+						],
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Users/RemoveFriend/12/friends/12",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Users",
+								"RemoveFriend",
+								"12",
+								"friends",
+								"12"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DeleteAccount",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "accept",
+								"value": "*/*"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"password\": \"string\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://23kxbg0w-7217.inc1.devtunnels.ms/api/Users/DeleteAccount/21/account",
+							"protocol": "https",
+							"host": [
+								"23kxbg0w-7217",
+								"inc1",
+								"devtunnels",
+								"ms"
+							],
+							"path": [
+								"api",
+								"Users",
+								"DeleteAccount",
+								"21",
+								"account"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

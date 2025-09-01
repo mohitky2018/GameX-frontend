@@ -103,9 +103,9 @@ export const HelpCenterPage: React.FC = () => {
               <ul className="space-y-2">
                 {category.articles.map((article, articleIndex) => (
                   <li key={articleIndex}>
-                    <a href="#" className="theme-text-secondary hover:text-orange-500 transition-colors">
+                    <button className="theme-text-secondary hover:text-orange-500 transition-colors text-left">
                       {article}
-                    </a>
+                    </button>
                   </li>
                 ))}
               </ul>

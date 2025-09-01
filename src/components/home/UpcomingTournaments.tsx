@@ -2,15 +2,28 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-// import { eventService } from '../../services/eventService'; // Commented out for demo
-import { mockEventService } from '../../services/mockServices';
+import { eventService } from '../../services/eventService';
+// import { mockEventService } from '../../services/mockServices'; // Fallback for demo
 import { EventCard } from '../events/EventCard';
 
 export const UpcomingTournaments: React.FC = () => {
-  const { data: events = [], isLoading } = useQuery({
+  const { data: events = [], isLoading, error } = useQuery({
     queryKey: ['upcomingEvents'],
-    queryFn: () => mockEventService.getUpcomingEvents(4),
+    queryFn: () => eventService.getUpcomingEvents(4),
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    cacheTime: 10 * 60 * 1000, // 10 minutes
   });
+
+  if (error) {
+    return (
+      <section className="mb-8 sm:mb-12">
+        <h2 className="text-2xl sm:text-3xl font-bold theme-text-primary mb-6 sm:mb-8">Upcoming Tournaments</h2>
+        <div className="text-center py-8">
+          <p className="text-text-secondary">Unable to load upcoming tournaments</p>
+        </div>
+      </section>
+    );
+  }
 
   if (isLoading) {
     return (

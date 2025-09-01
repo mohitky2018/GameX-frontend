@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { eventService } from '../services/eventService';
 import { EventCard } from '../components/events/EventCard';
+import { ApiTest } from '../components/debug/ApiTest';
 
 export const EventsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -11,23 +12,32 @@ export const EventsPage: React.FC = () => {
     game: searchParams.get('game') || '',
     status: searchParams.get('status') || '',
     search: searchParams.get('search') || '',
+    page: parseInt(searchParams.get('page') || '1'),
+    limit: 12,
   });
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, error } = useQuery({
     queryKey: ['events', filters],
     queryFn: () => eventService.getEvents(filters),
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    cacheTime: 10 * 60 * 1000, // 10 minutes
   });
 
-  const handleFilterChange = (key: string, value: string) => {
-    const newFilters = { ...filters, [key]: value };
+  const handleFilterChange = (key: string, value: string | number) => {
+    const pageValue = key !== 'page' ? 1 : typeof value === 'string' ? parseInt(value) || 1 : value;
+    const newFilters = { ...filters, [key]: value, page: pageValue };
     setFilters(newFilters);
     
     // Update URL params
     const newParams = new URLSearchParams();
     Object.entries(newFilters).forEach(([k, v]) => {
-      if (v) newParams.set(k, v);
+      if (v && k !== 'limit') newParams.set(k, v.toString());
     });
     setSearchParams(newParams);
+  };
+
+  const handlePageChange = (page: number) => {
+    handleFilterChange('page', page);
   };
 
   const games = ['CS2', 'Valorant', 'League of Legends', 'Dota 2', 'Overwatch 2'];
@@ -97,7 +107,7 @@ export const EventsPage: React.FC = () => {
           <div className="flex items-end">
             <button
               onClick={() => {
-                setFilters({ game: '', status: '', search: '' });
+                setFilters({ game: '', status: '', search: '', page: 1, limit: 12 });
                 setSearchParams({});
               }}
               className="btn-secondary w-full"
@@ -109,7 +119,21 @@ export const EventsPage: React.FC = () => {
       </div>
 
       {/* Results */}
-      {isLoading ? (
+      {error ? (
+        <div className="text-center py-12">
+          <div className="text-6xl mb-4">⚠️</div>
+          <h3 className="text-xl font-semibold text-white mb-2">Error Loading Events</h3>
+          <p className="text-text-secondary mb-6">
+            There was an issue loading events. Please try again later.
+          </p>
+          <button
+            onClick={() => window.location.reload()}
+            className="btn-primary"
+          >
+            Retry
+          </button>
+        </div>
+      ) : isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[...Array(9)].map((_, i) => (
             <div key={i} className="card animate-pulse">
@@ -128,7 +152,7 @@ export const EventsPage: React.FC = () => {
           </p>
           <button
             onClick={() => {
-              setFilters({ game: '', status: '', search: '' });
+              setFilters({ game: '', status: '', search: '', page: 1, limit: 12 });
               setSearchParams({});
             }}
             className="btn-primary"
@@ -140,8 +164,13 @@ export const EventsPage: React.FC = () => {
         <>
           <div className="flex items-center justify-between mb-6">
             <p className="text-text-secondary">
-              Showing {data?.events.length} of {data?.total} events
+              Showing {((data?.currentPage || 1) - 1) * filters.limit + 1} - {Math.min((data?.currentPage || 1) * filters.limit, data?.total || 0)} of {data?.total} events
             </p>
+            {data && data.totalPages > 1 && (
+              <div className="text-text-secondary text-sm">
+                Page {data.currentPage} of {data.totalPages}
+              </div>
+            )}
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -156,8 +185,51 @@ export const EventsPage: React.FC = () => {
               </motion.div>
             ))}
           </div>
+
+          {/* Pagination */}
+          {data && data.totalPages > 1 && (
+            <div className="flex justify-center items-center space-x-2 mt-8">
+              <button
+                onClick={() => handlePageChange(data.currentPage - 1)}
+                disabled={!data.hasPreviousPage}
+                className="btn-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Previous
+              </button>
+              
+              <div className="flex space-x-1">
+                {Array.from({ length: Math.min(5, data.totalPages) }, (_, i) => {
+                  const pageNum = Math.max(1, Math.min(data.totalPages - 4, data.currentPage - 2)) + i;
+                  return (
+                    <button
+                      key={pageNum}
+                      onClick={() => handlePageChange(pageNum)}
+                      className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                        pageNum === data.currentPage
+                          ? 'bg-primary-orange text-white'
+                          : 'bg-background-secondary text-text-secondary hover:bg-gray-700'
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
+              </div>
+              
+              <button
+                onClick={() => handlePageChange(data.currentPage + 1)}
+                disabled={!data.hasNextPage}
+                className="btn-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                Next
+              </button>
+            </div>
+          )}
         </>
       )}
+      
+      {/* Debug panel - remove in production */}
+      {process.env.NODE_ENV === 'development' && <ApiTest />}
     </div>
   );
 };

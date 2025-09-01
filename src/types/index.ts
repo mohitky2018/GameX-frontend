@@ -18,17 +18,34 @@ export interface Event {
   title: string;
   description: string;
   game: string;
+  gameId?: number;
   startDate: Date;
   endDate: Date;
   prizePool: number;
   maxParticipants: number;
   currentParticipants: number;
   rules: string;
-  status: 'upcoming' | 'live' | 'completed';
+  status: "upcoming" | "live" | "completed" | "string";
   organizer: string;
   thumbnail: string;
+  registrationDeadline?: Date;
+  isFeatured?: boolean;
   participants: User[];
   brackets?: TournamentBracket;
+}
+
+export interface EventsApiResponse {
+  isSuccess: boolean;
+  message: string;
+  statusCode: number;
+  data: {
+    events: Event[];
+    total: number;
+    currentPage: number;
+    totalPages: number;
+    hasNextPage: boolean;
+    hasPreviousPage: boolean;
+  };
 }
 
 export interface Game {
@@ -48,7 +65,7 @@ export interface Achievement {
   title: string;
   description: string;
   icon: string;
-  rarity: 'common' | 'rare' | 'epic' | 'legendary';
+  rarity: "common" | "rare" | "epic" | "legendary";
   unlockedAt?: Date;
 }
 
@@ -103,12 +120,12 @@ export interface BracketMatch {
   winner?: User | Team;
   score?: string;
   scheduledTime: Date;
-  status: 'scheduled' | 'live' | 'completed';
+  status: "scheduled" | "live" | "completed";
 }
 
 export interface SearchResult {
   id: string;
-  type: 'event' | 'user' | 'team' | 'game';
+  type: "event" | "user" | "team" | "game";
   title: string;
   description: string;
   thumbnail?: string;
@@ -133,7 +150,7 @@ export interface RegisterData {
   password: string;
   confirmPassword: string;
   phoneNumber: string;
-  terms: boolean;
+  terms?: boolean;
 }
 
 export interface ApiResponse<T> {
@@ -154,8 +171,6 @@ export interface LoginModalProps {
   onSwitchToRegister: () => void;
 }
 
-
-
 export interface GameNews {
   id: string;
   title: string;
@@ -165,7 +180,7 @@ export interface GameNews {
   author: string;
   publishedAt: Date;
   gameId: string;
-  category: 'update' | 'tournament' | 'patch' | 'announcement' | 'community';
+  category: "update" | "tournament" | "patch" | "announcement" | "community";
   tags: string[];
   readTime: number;
 }
@@ -177,14 +192,14 @@ export interface GameUpdate {
   description: string;
   releaseDate: Date;
   gameId: string;
-  type: 'major' | 'minor' | 'hotfix' | 'balance';
+  type: "major" | "minor" | "hotfix" | "balance";
   changes: GameUpdateChange[];
 }
 
 export interface GameUpdateChange {
-  category: 'gameplay' | 'balance' | 'bugfix' | 'feature' | 'ui';
+  category: "gameplay" | "balance" | "bugfix" | "feature" | "ui";
   description: string;
-  impact: 'high' | 'medium' | 'low';
+  impact: "high" | "medium" | "low";
 }
 
 export interface LeaderboardEntry {
@@ -203,8 +218,8 @@ export interface LeaderboardEntry {
 
 export interface LeaderboardFilters {
   game?: string;
-  type: 'users' | 'teams';
-  period: 'weekly' | 'monthly' | 'all-time';
+  type: "users" | "teams";
+  period: "weekly" | "monthly" | "all-time";
   limit?: number;
 }
 
@@ -227,7 +242,7 @@ export interface Match {
     avatar: string;
     level: number;
   };
-  result: 'win' | 'loss' | 'draw';
+  result: "win" | "loss" | "draw";
   score: string;
   userScore: number;
   opponentScore: number;
@@ -238,7 +253,7 @@ export interface Match {
 }
 
 export interface UserPreferences {
-  theme: 'light' | 'dark';
+  theme: "light" | "dark";
   language: string;
   timezone: string;
   notifications: {
@@ -250,7 +265,7 @@ export interface UserPreferences {
     marketing: boolean;
   };
   privacy: {
-    profileVisibility: 'public' | 'friends' | 'private';
+    profileVisibility: "public" | "friends" | "private";
     showStats: boolean;
     showAchievements: boolean;
     showMatchHistory: boolean;
@@ -258,7 +273,7 @@ export interface UserPreferences {
   };
   gameSettings: {
     preferredGames: string[];
-    skillLevel: 'beginner' | 'intermediate' | 'advanced' | 'professional';
+    skillLevel: "beginner" | "intermediate" | "advanced" | "professional";
     availableHours: string;
     lookingForTeam: boolean;
     competitiveMode: boolean;
@@ -267,11 +282,10 @@ export interface UserPreferences {
 
 export interface ProfileActivity {
   id: string;
-  type: 'match' | 'achievement' | 'tournament' | 'team' | 'rank';
+  type: "match" | "achievement" | "tournament" | "team" | "rank";
   title: string;
   description: string;
   icon: string;
   timestamp: Date;
   data: any;
 }
-

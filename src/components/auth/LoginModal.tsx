@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
-import axios from 'axios';
 import { LoginCredentials, LoginModalProps } from '../../types';
+import { useAuth } from '../../contexts/AuthContext';
 
 
 
@@ -11,9 +11,9 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   onClose,
   onSwitchToRegister,
 }) => {
-  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
+  const { login, isLoading } = useAuth();
 
   const {
     register,
@@ -23,40 +23,23 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   } = useForm<LoginCredentials>();
 
   const onSubmit = async (data: LoginCredentials) => {
-    setIsLoading(true);
     setError('');
     setIsSuccess(false);
 
     try {
-      const payload = {
-        loginIdentifier: data.email,
-        password: data.password,
-      };
+      await login(data);
+      
+      // ✅ show success animation
+      setIsSuccess(true);
 
-      const response = await axios.post(
-        `${process.env.REACT_APP_BASE_URL}/Account/Login`,
-        payload,
-        { headers: { 'Content-Type': 'application/json' } }
-      );
-
-      const token = response.data?.token;
-      if (token) {
-        localStorage.setItem('authToken', token);
-
-        // ✅ show success animation
-        setIsSuccess(true);
-
-        // wait 1.5 sec then close
-        setTimeout(() => {
-          reset();
-          onClose();
-          setIsSuccess(false);
-        }, 1500);
-      }
+      // wait 1.5 sec then close
+      setTimeout(() => {
+        reset();
+        onClose();
+        setIsSuccess(false);
+      }, 1500);
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Login failed. Please try again.');
-    } finally {
-      setIsLoading(false);
+      setError(err.response?.data?.message || err.message || 'Login failed. Please try again.');
     }
   };
 

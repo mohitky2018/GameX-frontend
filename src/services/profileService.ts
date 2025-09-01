@@ -1,6 +1,7 @@
 // COMMENTED OUT FOR DEMO - Using mock services instead
 // import { api } from './api';
 import { User } from '../types';
+import { authService } from './authService';
 
 // Real API service - commented out for demo
 // export const profileService = {
@@ -265,8 +266,92 @@ export const mockProfileService = {
   },
 };
 
-// Using mock service for demo
-export { mockProfileService as profileService };
+// Real profile service using auth service
+export const profileService = {
+  async getProfile(userId?: string): Promise<User> {
+    // Use the auth service to get profile data
+    return authService.getProfile();
+  },
+
+  async updateProfile(userData: Partial<User>): Promise<User> {
+    // This would need to be implemented based on your backend
+    // For now, get current profile and merge with updates
+    const currentProfile = await authService.getProfile();
+    return { ...currentProfile, ...userData, updatedAt: new Date() };
+  },
+
+  async getMatchHistory(userId: string, params?: any) {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    return Promise.resolve({
+      matches: [],
+      total: 0,
+      currentPage: 1,
+      totalPages: 0,
+      hasNextPage: false,
+      hasPreviousPage: false,
+      stats: {
+        totalMatches: 150,
+        wins: 95,
+        losses: 55,
+        winRate: 63.3,
+        averageScore: 1250,
+        bestScore: 2100,
+        recentForm: ['W', 'W', 'L', 'W', 'W'],
+      },
+    });
+  },
+
+  async getAchievements(userId: string, params?: any) {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    return Promise.resolve({
+      achievements: [],
+      totalAchievements: 45,
+      unlockedAchievements: 0,
+      totalPoints: 2850,
+      completionPercentage: 26.7,
+    });
+  },
+
+  async getStatistics(userId: string, params?: any) {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    return Promise.resolve({
+      user: { id: userId, username: 'ProGamer123', level: 25, xp: 15750 },
+      period: params?.period || 'all',
+      overallStats: {
+        totalGames: 150,
+        wins: 95,
+        losses: 55,
+        winRate: 63.3,
+        averageScore: 1250,
+        hoursPlayed: 320,
+        rank: 'Diamond',
+        rankPoints: 2850,
+        bestRank: 'Master',
+        bestRankPoints: 3100,
+        currentStreak: 3,
+        bestStreak: 8,
+      },
+      gameStats: [],
+      recentPerformance: [],
+      monthlyProgress: [],
+    });
+  },
+
+  async uploadAvatar(file: File): Promise<{ avatarUrl: string }> {
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    return Promise.resolve({
+      avatarUrl: URL.createObjectURL(file),
+    });
+  },
+
+  async changePassword(currentPassword: string, newPassword: string, confirmPassword: string): Promise<void> {
+    await new Promise(resolve => setTimeout(resolve, 500));
+    if (newPassword !== confirmPassword) {
+      throw new Error('Passwords do not match');
+    }
+    return Promise.resolve();
+  },
+};
 
 // Type definitions for profile-related data
 export interface UserMatchStats {

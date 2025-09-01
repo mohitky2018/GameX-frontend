@@ -1,57 +1,56 @@
-import axios from 'axios';
+import axios from "axios";
+import { environment } from "../config/environment";
 
-// COMMENTED OUT FOR DEMO - Using dummy data instead
-// const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
-
-// export const api = axios.create({
-//   baseURL: API_BASE_URL,
-//   headers: {
-//     'Content-Type': 'application/json',
-//   },
-// });
-
-// // Request interceptor to add auth token
-// api.interceptors.request.use(
-//   (config) => {
-//     const token = localStorage.getItem('token');
-//     if (token) {
-//       config.headers.Authorization = `Bearer ${token}`;
-//     }
-//     return config;
-//   },
-//   (error) => {
-//     return Promise.reject(error);
-//   }
-// );
-
-// // Response interceptor for error handling
-// api.interceptors.response.use(
-//   (response) => response,
-//   (error) => {
-//     if (error.response?.status === 401) {
-//       localStorage.removeItem('token');
-//       window.location.href = '/';
-//     }
-//     return Promise.reject(error);
-//   }
-// );
-
-// Mock API for demo purposes
-export const api = {
-  get: async (url: string, config?: any) => {
-    console.log('Mock API GET:', url, config);
-    return Promise.resolve({ data: { data: null } });
+export const api = axios.create({
+  baseURL: environment.apiUrl,
+  headers: {
+    "Content-Type": "application/json",
+    "accept": "*/*",
   },
-  post: async (url: string, data?: any, config?: any) => {
-    console.log('Mock API POST:', url, data, config);
-    return Promise.resolve({ data: { data: null } });
+  timeout: 10000,
+  // CORS configuration
+  withCredentials: false,
+});
+
+// Request interceptor to add auth token
+api.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem("token");
+    if (token && token !== "mock-jwt-token-123") {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    
+    // Ensure headers are set correctly for CORS
+    config.headers["Content-Type"] = "application/json";
+    config.headers["accept"] = "*/*";
+    
+    console.log('🚀 API Request:', config.method?.toUpperCase(), `${config.baseURL}${config.url}`);
+    return config;
   },
-  put: async (url: string, data?: any, config?: any) => {
-    console.log('Mock API PUT:', url, data, config);
-    return Promise.resolve({ data: { data: null } });
+  (error) => {
+    return Promise.reject(error);
+  }
+);
+
+// Response interceptor for error handling
+api.interceptors.response.use(
+  (response) => {
+    console.log('✅ API Response:', response.status, response.config.url);
+    return response;
   },
-  delete: async (url: string, config?: any) => {
-    console.log('Mock API DELETE:', url, config);
-    return Promise.resolve({ data: { data: null } });
-  },
-};
+  (error) => {
+    console.error("❌ API Error:", {
+      status: error.response?.status,
+      url: error.config?.url,
+      message: error.message,
+      data: error.response?.data
+    });
+    
+    if (error.response?.status === 401) {
+      localStorage.removeItem("token");
+      window.dispatchEvent(new CustomEvent("auth:logout"));
+    }
+    
+    return Promise.reject(error);
+  }
+);

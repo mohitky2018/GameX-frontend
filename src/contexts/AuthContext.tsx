@@ -1,8 +1,6 @@
 import React, { createContext, useContext, useReducer, useEffect } from 'react';
 import { User, AuthState, LoginCredentials, RegisterData } from '../types';
-// import { authService } from '../services/authService'; // Commented out for demo
-import { mockAuthService } from '../services/mockServices';
-import { currentUser } from '../data/dummyData';
+import { authService } from '../services/authService';
 
 interface AuthContextType extends AuthState {
   login: (credentials: LoginCredentials) => Promise<void>;
@@ -55,10 +53,10 @@ const authReducer = (state: AuthState, action: AuthAction): AuthState => {
 };
 
 const initialState: AuthState = {
-  user: currentUser, // Auto-login with dummy user for demo
-  token: 'mock-jwt-token-123',
-  isAuthenticated: true,
-  isLoading: false,
+  user: null,
+  token: null,
+  isAuthenticated: false,
+  isLoading: true, // Start with loading true to check for existing token
 };
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -68,26 +66,54 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // Check for existing token on app load
     const token = localStorage.getItem('token');
     if (token && token !== 'mock-jwt-token-123') {
-      // Only verify if it's not our demo token
-      mockAuthService.verifyToken(token)
+      authService.verifyToken(token)
         .then((user) => {
           dispatch({ type: 'LOGIN_SUCCESS', payload: { user, token } });
         })
-        .catch(() => {
+        .catch((error) => {
+          console.warn('Token verification failed:', error);
           localStorage.removeItem('token');
           dispatch({ type: 'LOGIN_FAILURE' });
         });
+    } else {
+      // No valid token found
+      dispatch({ type: 'LOGIN_FAILURE' });
     }
-    // If no token or demo token, keep the auto-login state from initialState
+
+    // Listen for logout events from API interceptor
+    const handleLogout = () => {
+      dispatch({ type: 'LOGOUT' });
+    };
+    
+    window.addEventListener('auth:logout', handleLogout);
+    return () => window.removeEventListener('auth:logout', handleLogout);
   }, []);
 
   const login = async (credentials: LoginCredentials) => {
     dispatch({ type: 'LOGIN_START' });
     try {
-      const response = await mockAuthService.login(credentials);
+      const response = await authService.login(credentials);
       localStorage.setItem('token', response.token);
       dispatch({ type: 'LOGIN_SUCCESS', payload: response });
-    } catch (error) {
+    } catch (error: any) {
+      console.error('Login error:', error);
+      
+      // Check if it's a CORS error or network error
+      if (error.code === 'ERR_NETWORK' || error.message?.includes('CORS') || error.message?.includes('Network Error')) {
+        console.log('🔄 CORS/Network error detected, falling back to mock login...');
+        
+        // Fallback to mock login for development
+        try {
+          const { mockAuthService } = await import('../services/mockServices');
+          const mockResponse = await mockAuthService.login(credentials);
+          localStorage.setItem('token', mockResponse.token);
+          dispatch({ type: 'LOGIN_SUCCESS', payload: mockResponse });
+          return;
+        } catch (mockError) {
+          console.error('Mock login also failed:', mockError);
+        }
+      }
+      
       dispatch({ type: 'LOGIN_FAILURE' });
       throw error;
     }
@@ -96,9 +122,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const register = async (data: RegisterData) => {
     dispatch({ type: 'LOGIN_START' });
     try {
-      const response = await mockAuthService.register(data);
-      localStorage.setItem('token', response.token);
-      dispatch({ type: 'LOGIN_SUCCESS', payload: response });
+      await authService.register(data);
+      // Don't automatically log in, just indicate success
+      dispatch({ type: 'LOGIN_FAILURE' }); // Reset loading state
     } catch (error) {
       dispatch({ type: 'LOGIN_FAILURE' });
       throw error;

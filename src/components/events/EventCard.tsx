@@ -26,16 +26,23 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
   };
 
   const getStatusColor = (status: string) => {
-    switch (status) {
+    switch (status.toLowerCase()) {
       case 'live':
         return 'bg-red-500';
       case 'upcoming':
         return 'bg-primary-orange';
       case 'completed':
         return 'bg-gray-500';
+      case 'string': // Handle the API's default "string" status
+        return 'bg-primary-orange';
       default:
         return 'bg-gray-500';
     }
+  };
+
+  const getDisplayStatus = (status: string) => {
+    if (status === 'string') return 'UPCOMING';
+    return status.toUpperCase();
   };
 
   return (
@@ -45,14 +52,29 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
     >
       <Link to={`/events/${event.id}`} className="flex flex-col h-full">
         <div className="relative overflow-hidden rounded-lg mb-4 flex-shrink-0">
-          <img
-            src={event.thumbnail || '/default-event.jpg'}
-            alt={event.title}
-            className="w-full h-40 sm:h-48 object-cover transition-transform duration-300 group-hover:scale-110"
-          />
+          {event.thumbnail && event.thumbnail !== '/default-event-banner.jpg' ? (
+            <img
+              src={event.thumbnail}
+              alt={event.title}
+              className="w-full h-40 sm:h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+              onError={(e) => {
+                const target = e.target as HTMLImageElement;
+                target.style.display = 'none';
+                target.nextElementSibling?.classList.remove('hidden');
+              }}
+            />
+          ) : null}
+          <div className={`w-full h-40 sm:h-48 bg-gradient-to-br from-primary-orange/20 to-background-secondary border-2 border-dashed border-gray-600 flex items-center justify-center ${event.thumbnail && event.thumbnail !== '/default-event-banner.jpg' ? 'hidden' : ''}`}>
+            <div className="text-center">
+              <svg className="w-12 h-12 text-gray-500 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <p className="text-gray-500 text-sm">No Image</p>
+            </div>
+          </div>
           <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
             <span className={`px-2 py-1 sm:px-3 sm:py-1 rounded-full text-xs font-semibold text-white ${getStatusColor(event.status)}`}>
-              {event.status.toUpperCase()}
+              {getDisplayStatus(event.status)}
             </span>
           </div>
           <div className="absolute top-3 right-3 sm:top-4 sm:right-4 bg-black/50 backdrop-blur-sm rounded-lg px-2 py-1 sm:px-3 sm:py-1">
