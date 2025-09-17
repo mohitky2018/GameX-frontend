@@ -23,9 +23,11 @@ export const EventDetailsPage: React.FC = () => {
 
   // Check if current user is registered for this event
   useEffect(() => {
-    if (event && user) {
+    if (event && user && user.email) {
       const userIsRegistered = event.participants.some(
-        (participant) => participant.username === user.username
+        (participant) => 
+          participant.email && 
+          participant.email.toLowerCase() === user.email.toLowerCase()
       );
       setIsRegistered(userIsRegistered);
     }
