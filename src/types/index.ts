@@ -58,6 +58,35 @@ export interface Game {
   releaseDate: Date;
   playerCount: number;
   isActive: boolean;
+  platform?: string;
+  isTrending?: boolean;
+  trendingRank?: number | null;
+  events?: Event[];
+  stats?: GameStats;
+  recentNews?: GameNews[];
+  recentUpdates?: GameUpdate[];
+}
+
+export interface GameStats {
+  totalEvents: number;
+  activeEvents: number;
+  totalPrizePool: number;
+  monthlyGrowth: number;
+  activePlayers?: number;
+}
+
+export interface GamesApiResponse {
+  isSuccess: boolean;
+  message: string;
+  statusCode: number;
+  data: Game[];
+}
+
+export interface GameApiResponse {
+  isSuccess: boolean;
+  message: string;
+  statusCode: number;
+  data: Game;
 }
 
 export interface Achievement {
